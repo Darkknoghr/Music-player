@@ -1,0 +1,428 @@
+@import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #121212; 
+    color: white;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* The blurry background image that shows behind everything */
+#background-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+    /* Blur it out and darken it so text stays readable */
+    filter: blur(30px) brightness(0.6);
+    
+    /* Make it slightly bigger to hide any white edges */
+    transform: scale(1.1);
+    transition: background-image 0.5s ease-in-out;
+}
+
+/* The main player card that holds everything */
+.player-card {
+    background-color: #181818; 
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    text-align: center;
+    width: 350px; 
+}
+
+/* Album cover image */
+.image-area img {
+    width: 250px;
+    height: 250px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 25px;
+}
+
+/* Song title styling */
+h2 {
+    margin: 0 0 5px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+
+/* The progress bar background (the gray track) */
+.progress-container {
+    background-color: #535353;
+    border-radius: 5px;
+    height: 4px;
+    width: 100%;
+    margin: 25px 0;
+    cursor: pointer;
+}
+
+/* Make it thicker when you hover over it */
+.progress-container:hover {
+    height: 6px;
+}
+
+/* The actual progress bar that fills up (green) */
+.progress-bar {
+    background-color: #1DB954;
+    height: 100%;
+    width: 0%;
+    border-radius: 5px;
+    transition: width 0.1s linear;
+}
+
+/* Little white circle at the end of the progress bar */
+.progress-bar::after {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    float: right;
+    margin-top: -3px; 
+    margin-right: -6px;
+    opacity: 0; 
+    transition: opacity 0.2s;
+}
+
+/* Show the circle when hovering */
+.progress-container:hover .progress-bar::after {
+    opacity: 1;
+}
+
+/* Container for all the control buttons */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Regular small buttons (skip, shuffle, etc) */
+.btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #b3b3b3; 
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn:hover {
+    color: #ffffff;
+}
+
+/* The big play/pause button in the middle */
+.big-btn {
+    background-color: white;
+    color: black;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.big-btn:hover {
+    transform: scale(1.05);
+}
+
+.big-btn:active,
+.big-btn:focus {
+    outline: none;
+    background-color: white;
+    color: black;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* The welcome screen you see when you first open the app */
+#intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+    /* Colorful gradient background that slowly shifts colors */
+    background: linear-gradient(-45deg, #121212, #1DB954, #191414, #0b3057);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    
+    transition: opacity 0.8s ease-out;
+}
+
+/* Make the background colors slowly shift and move */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Fade in and slide up animation for the welcome content */
+.intro-content {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* The app logo on the welcome screen */
+#intro-logo {
+    width: 90px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+}
+
+/* Small text above the main title */
+.brand-text {
+    font-family: 'Montserrat', sans-serif;
+    color: #FFFFFF; 
+    font-weight: 900; /* Extra Bold */
+    letter-spacing: 2px;
+    font-size: 40px;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+}
+
+/* Big welcome title */
+#intro-screen h1 {
+    font-size: 60px;
+    font-weight: 800;
+    color: white;
+    margin: 0 0 10px 0;
+    letter-spacing: -2px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Subtitle text on welcome screen */
+.subtitle-text {
+    color: #e0e0e0;
+    font-size: 18px;
+    margin: 0 0 40px 0;
+}
+
+/* The "Start App" button on welcome screen */
+#start-app-btn {
+    padding: 16px 45px;
+    background-color: white;
+    color: #1DB954;
+    font-size: 18px;
+    font-weight: 900;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+/* Button gets bigger and glows when you hover */
+#start-app-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    background-color: #f0f0f0; 
+}
+
+/* Button shrinks a bit when clicked */
+#start-app-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+/* Hide the welcome screen after you click start */
+.hide-intro {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* The sidebar that slides in from the right with your playlist */
+#playlist-panel {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background-color: #181818;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    z-index: 200;
+    padding: 20px;
+    transition: right 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Slide the playlist in when this class is added */
+#playlist-panel.show {
+    right: 0;
+}
+
+/* Volume control area */
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 20px;
+}
+
+/* Volume slider */
+#volume-slider {
+    width: 80px;
+    cursor: pointer;
+    accent-color: #1DB954;
+}
+
+/* Volume icon */
+#volume-icon {
+    color: #b3b3b3;
+    font-size: 16px;
+}
+
+/* Header area with playlist title and close button */
+.playlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.playlist-header h3 {
+    color: white;
+    margin: 0;
+}
+
+/* Close button for the playlist */
+#close-playlist {
+    background: none;
+    border: none;
+    color: #b3b3b3;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#close-playlist:hover {
+    color: white;
+}
+
+/* The list of all your songs */
+#song-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+}
+
+/* Individual song items in the playlist */
+#song-list li {
+    padding: 15px;
+    color: #b3b3b3;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+    border-bottom: 1px solid #282828;
+}
+
+/* Highlight song when hovering */
+#song-list li:hover {
+    background-color: #282828;
+    color: white;
+}
+
+/* Show which song is currently playing */
+#song-list li.active-song {
+    color: #1DB954;
+    font-weight: bold;
+    background-color: #222;
+}
+
+/* The bouncy bars that dance to the music */
+.visualizer-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 30px;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+/* Individual bar in the visualizer */
+.bar {
+    width: 6px;
+    background-color: #1DB954;
+    border-radius: 5px;
+    
+    /* They stay still until music starts playing */
+    animation: bounce 1s infinite ease-in-out;
+    animation-play-state: paused; 
+}
+
+/* Start the animation when music plays */
+.player-card.playing .bar {
+    animation-play-state: running;
+}
+
+/* The current time and duration display */
+.time-container {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #b3b3b3;
+    margin-top: -15px;
+    margin-bottom: 15px;
+}
+
+/* Each bar bounces at a different speed for a natural look */
+.bar1 { animation-duration: 1.2s; height: 10px; }
+.bar2 { animation-duration: 1.5s; height: 20px; }
+.bar3 { animation-duration: 1.0s; height: 30px; }
+.bar4 { animation-duration: 1.3s; height: 20px; }
+.bar5 { animation-duration: 1.1s; height: 10px; }
+
+/* The actual bounce movement for the visualizer bars */
+@keyframes bounce {
+    0% { height: 5px; opacity: 0.5; }
+    50% { height: 25px; opacity: 1; }
+    100% { height: 5px; opacity: 0.5; }
+}
